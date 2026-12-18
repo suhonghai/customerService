@@ -92,6 +92,21 @@ services:
       - w11-net
     restart: always
 
+  # 算法模式速学(纯静态 Vue3 站点)—— 裸域 suhhai.cn 的站点内容
+  # 不另起 nginx 容器:dist 由本容器自带的 nginx 托管,再由外层 nginx 容器反代
+  # 源码目录 ./algo-learning-web 由本机 rsync 同步过来
+  algo-learning-web:
+    build:
+      context: ./algo-learning-web
+      dockerfile: Dockerfile
+    image: algo-learning-web:production
+    container_name: ${COMPOSE_PROJECT_NAME}-algo-learning-web
+    expose:
+      - "80"
+    networks:
+      - w11-net
+    restart: always
+
   ai-cs-demo:
     build:
       context: ./ai-cs-demo
